@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytian | Transforming Data. Empowering Decisions.</title>
+  <meta name="description" content="Analytian is a data analytics and business intelligence portfolio by Adrian Symon, showcasing analytical projects, interactive dashboards, data visualizations, and browser-based tools for reporting, statistical analysis, data transformation, and automation." />
+  <meta name="author" content="Adrian Symon" />
+  <meta name="theme-color" content="#F8F5EF" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Analytian | Transforming Data. Empowering Decisions." />
+  <meta property="og:description" content="Independent analytics portfolio and developing browser-based tool suite by Adrian Symon, Reporting Analyst." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adriansymon.github.io/analytian/" />
+
+  <!-- Inline Symbol Favicon (Three-Tier Intelligence Pyramid) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 104'%3E%3Cpath d='M56.2 8.8 C58.1 5.4 61.9 5.4 63.8 8.8 L74.4 27.9 C76.1 31.0 74.2 34.0 70.6 34.0 L49.4 34.0 C45.8 34.0 43.9 31.0 45.6 27.9 Z' fill='%23C88920'/%3E%3Cpath d='M40.3 42.6 C41.4 40.5 43.3 39.0 45.7 39.0 L74.3 39.0 C76.7 39.0 78.6 40.5 79.7 42.6 L90.8 57.9 C92.6 61.0 90.7 64.0 87.1 64.0 L32.9 64.0 C29.3 64.0 27.4 61.0 29.2 57.9 Z' fill='%233E424B'/%3E%3Cpath d='M23.7 72.6 C24.8 70.5 26.7 69.0 29.1 69.0 L90.9 69.0 C93.3 69.0 95.2 70.5 96.3 72.6 L108.5 89.9 C110.3 93.0 108.4 96.0 104.8 96.0 L15.2 96.0 C11.6 96.0 9.7 93.0 11.5 89.9 Z' fill='%23242832'/%3E%3C/svg%3E" />
+
+  <!-- Inter Typography (Approved Neo-Grotesk / Inter Direction) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Approved Analytian Palette */
+      --amber: #C88920;
+      --amber-hover: #B37818;
+      --amber-soft: rgba(200, 137, 32, 0.12);
+      --amber-border: rgba(200, 137, 32, 0.34);
+      --slate-graphite: #3E424B;
+      --deep-graphite: #242832;
+      --warm-ivory: #F8F5EF;
+
+      /* Light Theme Tokens (Default) */
+      --bg-page: #F8F5EF;
+      --bg-surface: rgba(255, 255, 255, 0.78);
+      --bg-surface-solid: #FFFFFF;
+      --bg-subtle: rgba(36, 40, 50, 0.04);
+      --text-primary: #242832;
+      --text-secondary: #3E424B;
+      --text-muted: #5C6270;
+      --border-hairline: rgba(36, 40, 50, 0.11);
+      --border-strong: rgba(36, 40, 50, 0.22);
+      --shadow-sm: 0 2px 10px rgba(36, 40, 50, 0.04);
+      --shadow-md: 0 12px 32px rgba(36, 40, 50, 0.07);
+      --tier-base-stroke: transparent;
+
+      /* Layout & Typography */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --container-max: 1120px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 180ms ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #151820;
+      --bg-surface: rgba(36, 40, 50, 0.72);
+      --bg-surface-solid: #1E222B;
+      --bg-subtle: rgba(248, 245, 239, 0.05);
+      --text-primary: #F8F5EF;
+      --text-secondary: #D4D7DF;
+      --text-muted: #9AA0AE;
+      --border-hairline: rgba(248, 245, 239, 0.11);
+      --border-strong: rgba(248, 245, 239, 0.24);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.34);
+      --tier-base-stroke: rgba(248, 245, 239, 0.26);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 1000;
+      background: var(--deep-graphite);
+      color: var(--warm-ivory);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg-page) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-symbol {
+      width: 34px;
+      height: 30px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-solid);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-links.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface-solid);
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 18px 24px 24px;
+        gap: 14px;
+        box-shadow: var(--shadow-md);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.925rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--deep-graphite);
+      color: var(--warm-ivory);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background-color: var(--amber);
+      color: #151820;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--slate-graphite);
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      background-color: var(--amber-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-solid);
+      border-color: var(--amber);
+    }
+
+    /* Section Spacing & Headers */
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 14px;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 68ch;
+      margin: 0 0 36px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    .descriptor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--text-primary);
+      font-size: 0.825rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .descriptor-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4.2vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      margin: 0 0 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Interactive Pyramid Card */
+    .pyramid-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pyramid-visual-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 20px;
+    }
+
+    .interactive-pyramid {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .pyramid-tier-btn {
+      cursor: pointer;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .pyramid-tier-btn:hover {
+      opacity: 0.92;
+    }
+
+    .tier-selector-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tier-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .tier-tab.is-active {
+      background: var(--bg-surface-solid);
+      border-color: var(--amber);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-tab-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .tier-tab-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tier-readout {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .tier-readout-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tier-readout-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .tier-swatch {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .tier-readout-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .card-text {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Badges */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--text-primary);
+    }
+
+    .badge-complete {
+      background: rgba(46, 125, 91, 0.12);
+      border-color: rgba(46, 125, 91, 0.32);
+      color: var(--text-primary);
+    }
+
+    /* Focus Areas Strip */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .focus-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .focus-item h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .focus-item p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Status Callout */
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--amber);
+      margin-bottom: 28px;
+    }
+
+    .status-banner p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .status-banner strong {
+      color: var(--text-primary);
+    }
+
+    /* Case Study 6-Step Framework */
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .framework-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .framework-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-box {
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .step-box h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .step-box p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Filter Bar for Applications */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.is-active {
+      background: var(--deep-graphite);
+      border-color: var(--deep-graphite);
+      color: var(--warm-ivory);
+    }
+
+    [data-theme="dark"] .filter-btn.is-active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #151820;
+      font-weight: 600;
+    }
+
+    .app-card.is-hidden {
+      display: none;
+    }
+
+    /* Roadmap Timeline */
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .roadmap-row {
+      display: grid;
+      grid-template-columns: 160px 180px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    @media (max-width: 820px) {
+      .roadmap-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .roadmap-phase {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .roadmap-priority {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .roadmap-deliverables {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Ecosystem & Footer */
+    .ecosystem-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .ecosystem-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .ecosystem-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .site-footer {
+      padding: 56px 0 44px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 780px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .footer-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--amber);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Analytian Home">
+        <svg class="brand-symbol" viewBox="0 0 120 104" role="img" aria-hidden="true">
+          <path d="M56.2 8.8 C58.1 5.4 61.9 5.4 63.8 8.8 L74.4 27.9 C76.1 31.0 74.2 34.0 70.6 34.0 L49.4 34.0 C45.8 34.0 43.9 31.0 45.6 27.9 Z" fill="#C88920" />
+          <path d="M40.3 42.6 C41.4 40.5 43.3 39.0 45.7 39.0 L74.3 39.0 C76.7 39.0 78.6 40.5 79.7 42.6 L90.8 57.9 C92.6 61.0 90.7 64.0 87.1 64.0 L32.9 64.0 C29.3 64.0 27.4 61.0 29.2 57.9 Z" fill="#3E424B" />
+          <path d="M23.7 72.6 C24.8 70.5 26.7 69.0 29.1 69.0 L90.9 69.0 C93.3 69.0 95.2 70.5 96.3 72.6 L108.5 89.9 C110.3 93.0 108.4 96.0 104.8 96.0 L15.2 96.0 C11.6 96.0 9.7 93.0 11.5 89.9 Z" fill="#242832" stroke="var(--tier-base-stroke)" stroke-width="1.5" />
+        </svg>
+        <span class="brand-wordmark">Analytian</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#applications">Applications</a></li>
+          <li><a href="#standards">Standards</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <a href="https://github.com/adriansymon/analytian" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Analytian on GitHub">
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="descriptor-pill">
+            <span class="descriptor-dot" aria-hidden="true"></span>
+            <span>Data. Information. Intelligence.</span>
+          </div>
+          <h1 class="hero-title">Transforming Data. Empowering Decisions.</h1>
+          <p class="hero-subtitle">
+            Analytian is an independent analytics portfolio and developing browser-based tool suite by Adrian Symon, Reporting Analyst. Built around thoughtful analytical methods, accessible design, and transparent interpretation.
+          </p>
+          <div class="hero-actions">
+            <a href="#applications" class="btn btn-primary">Explore Planned Suite</a>
+            <a href="#portfolio" class="btn btn-secondary">Case-Study Standard</a>
+            <a href="https://github.com/adriansymon/analytian" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Repository</a>
+          </div>
+          <div class="hero-meta tabular">
+            <div><strong>Stage:</strong> Foundation &amp; Homepage (v1.0)</div>
+            <div><strong>Architecture:</strong> Client-Side &amp; Reproducible</div>
+            <div><strong>Creator:</strong> Adrian Symon</div>
+          </div>
+        </div>
+
+        <!-- Interactive Three-Tier Intelligence Pyramid -->
+        <aside class="pyramid-card" aria-label="Interactive Intelligence Pyramid">
+          <div class="pyramid-visual-wrap">
+            <svg class="interactive-pyramid" viewBox="0 0 120 104" role="img" aria-label="Three-tier modular Intelligence Pyramid">
+              <g class="pyramid-tier-btn" data-tier="3" tabindex="0" role="button" aria-label="Tier 03 Intelligence">
+                <path d="M56.2 8.8 C58.1 5.4 61.9 5.4 63.8 8.8 L74.4 27.9 C76.1 31.0 74.2 34.0 70.6 34.0 L49.4 34.0 C45.8 34.0 43.9 31.0 45.6 27.9 Z" fill="#C88920" />
+              </g>
+              <g class="pyramid-tier-btn" data-tier="2" tabindex="0" role="button" aria-label="Tier 02 Information">
+                <path d="M40.3 42.6 C41.4 40.5 43.3 39.0 45.7 39.0 L74.3 39.0 C76.7 39.0 78.6 40.5 79.7 42.6 L90.8 57.9 C92.6 61.0 90.7 64.0 87.1 64.0 L32.9 64.0 C29.3 64.0 27.4 61.0 29.2 57.9 Z" fill="#3E424B" />
+              </g>
+              <g class="pyramid-tier-btn" data-tier="1" tabindex="0" role="button" aria-label="Tier 01 Data">
+                <path d="M23.7 72.6 C24.8 70.5 26.7 69.0 29.1 69.0 L90.9 69.0 C93.3 69.0 95.2 70.5 96.3 72.6 L108.5 89.9 C110.3 93.0 108.4 96.0 104.8 96.0 L15.2 96.0 C11.6 96.0 9.7 93.0 11.5 89.9 Z" fill="#242832" stroke="var(--tier-base-stroke)" stroke-width="1.5" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="tier-selector-row tabular" role="tablist" aria-label="Intelligence Pyramid Tiers">
+            <button type="button" class="tier-tab is-active" role="tab" aria-selected="true" data-tier-tab="1">
+              <span class="tier-tab-num">01</span>
+              <span class="tier-tab-name">Data</span>
+            </button>
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier-tab="2">
+              <span class="tier-tab-num">02</span>
+              <span class="tier-tab-name">Information</span>
+            </button>
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier-tab="3">
+              <span class="tier-tab-num">03</span>
+              <span class="tier-tab-name">Intelligence</span>
+            </button>
+          </div>
+
+          <div class="tier-readout" aria-live="polite">
+            <div class="tier-readout-header">
+              <h2 class="tier-readout-title" id="tier-title">01 Data: Foundation and trust</h2>
+              <span class="tier-swatch tabular" id="tier-hex">#242832</span>
+            </div>
+            <p class="tier-readout-desc" id="tier-desc">
+              Collect, validate, organize, and protect reliable inputs. Good decisions begin with verified, well-structured source records.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Philosophy & Core Values -->
+    <section id="philosophy">
+      <div class="container">
+        <span class="section-kicker">Section 01 / Philosophy</span>
+        <h2 class="section-title">The Intelligence Pyramid and Core Values</h2>
+        <p class="section-lead">
+          Analytian communicates confidence through evidence and method rather than exaggerated certainty. Every project and tool follows five foundational values across seven analytical disciplines.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-amber">Value 01</span>
+              <h3 class="card-title">Accuracy</h3>
+              <p class="card-text">Validate inputs, verify calculations, and clearly distinguish direct observations from analytical conclusions.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-amber">Value 02</span>
+              <h3 class="card-title">Clarity</h3>
+              <p class="card-text">Use plain language and purposeful visualizations with labeled axes, units, and time periods to communicate findings.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-amber">Value 03</span>
+              <h3 class="card-title">Integrity</h3>
+              <p class="card-text">Represent data honestly, acknowledge methodological limitations, and respect privacy and confidentiality.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-amber">Value 04</span>
+              <h3 class="card-title">Practicality</h3>
+              <p class="card-text">Prioritize solving recognizable reporting and analytical problems over presenting technology for its own sake.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-amber">Value 05</span>
+              <h3 class="card-title">Curiosity</h3>
+              <p class="card-text">Explore patterns, question underlying assumptions, and continuously refine analytical workflows.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">Tone &amp; Voice</span>
+              <h3 class="card-title">Evidence-Led Communication</h3>
+              <p class="card-text">Precise, calm, analytical, and approachable. Technical concepts are explained transparently without hype.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="focus-grid" aria-label="Seven Areas of Focus">
+          <div class="focus-item">
+            <h3>Data Analytics</h3>
+            <p>Explore trends, relationships, and structural patterns.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Business Intelligence</h3>
+            <p>Translate operational metrics into actionable performance insights.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Reporting &amp; Dashboards</h3>
+            <p>Build structured, interactive summaries and KPI views.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Data Visualization</h3>
+            <p>Communicate quantitative evidence using clear, appropriate charts.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Data Preparation</h3>
+            <p>Clean, validate, transform, and organize raw datasets.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Statistics</h3>
+            <p>Summarize distributions and interpret quantitative uncertainty.</p>
+          </div>
+          <div class="focus-item">
+            <h3>Automation</h3>
+            <p>Reduce repetitive reporting tasks and support reproducible pipelines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio & Case Study Standard -->
+    <section id="portfolio">
+      <div class="container">
+        <span class="section-kicker">Section 02 / Portfolio</span>
+        <h2 class="section-title">Analytical Case Studies and Documentation</h2>
+        <p class="section-lead">
+          Analytian is built as a portfolio first. Every published case study uses only synthetic, public, or explicitly authorized datasets and adheres to a standardized six-step analytical structure.
+        </p>
+
+        <div class="status-banner" role="status">
+          <p>
+            <strong>Current Publication Status:</strong> Analytian is in Phase 02 (Homepage). Curated public case studies with synthetic and open sample datasets are scheduled for Phase 03 after verification against the publication checklist.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge badge-amber">Case Study Blueprint 01</span>
+                <span class="badge">In Preparation</span>
+              </div>
+              <h3 class="card-title">Automated Weekly KPI &amp; Absenteeism Readout Architecture</h3>
+              <p class="card-text">
+                <strong>Business Question:</strong> How can recurring workforce performance and attendance summaries be standardized to reduce manual spreadsheet preparation and calculation drift?
+              </p>
+              <p class="card-text">
+                <strong>Planned Deliverable:</strong> Reproducible ingestion pipeline, metric definitions, variance flags, and executive readout template demonstrated on an anonymized synthetic dataset.
+              </p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Reporting</span>
+              <span class="badge">Automation</span>
+              <span class="badge">Synthetic Dataset</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge badge-amber">Case Study Blueprint 02</span>
+                <span class="badge">In Preparation</span>
+              </div>
+              <h3 class="card-title">Operational Dispute Resolution &amp; Turnaround Analysis</h3>
+              <p class="card-text">
+                <strong>Business Question:</strong> Which workflow bottlenecks contribute most to review delays, and how do resolution rates vary across submission categories?
+              </p>
+              <p class="card-text">
+                <strong>Planned Deliverable:</strong> Exploratory distribution analysis, queue aging breakdown, documented assumptions, and clear limitations on observational metrics.
+              </p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Business Intelligence</span>
+              <span class="badge">Statistics</span>
+              <span class="badge">Public / Synthetic Data</span>
+            </div>
+          </article>
+        </div>
+
+        <h3 style="margin: 40px 0 8px; font-size: 1.15rem; font-weight: 700;">Standard Six-Step Case-Study Structure</h3>
+        <p style="margin: 0 0 18px; font-size: 0.92rem; color: var(--text-secondary);">
+          Every analytical report published on Analytian follows this sequence to preserve transparency from raw input to interpretation.
+        </p>
+
+        <div class="framework-grid tabular">
+          <div class="step-box">
+            <span class="step-num">01</span>
+            <h4>Context</h4>
+            <p>Problem statement, objective, and intended decision.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">02</span>
+            <h4>Data</h4>
+            <p>Dataset origin, permitted use, coverage, and known limitations.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">03</span>
+            <h4>Method</h4>
+            <p>Cleaning, transformations, assumptions, and analysis techniques.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">04</span>
+            <h4>Results</h4>
+            <p>Key findings, labeled charts, and relevant metrics.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">05</span>
+            <h4>Interpretation</h4>
+            <p>Practical implications, uncertainty, and supported recommendations.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">06</span>
+            <h4>Reproduction</h4>
+            <p>Code, documentation, or sample data when shareable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Applications Directory -->
+    <section id="applications">
+      <div class="container">
+        <span class="section-kicker">Section 03 / Applications</span>
+        <h2 class="section-title">Browser-Based Analytical Tool Suite</h2>
+        <p class="section-lead">
+          Analytian is designed to grow into a collection of lightweight, client-side web applications. In keeping with brand governance, planned utilities are explicitly separated from released tools until tested and published.
+        </p>
+
+        <div class="status-banner" role="status">
+          <p>
+            <strong>Released Tools (0 Available) vs. Planned Suite (5 Families):</strong> No tools are marked as live yet. The five application families below represent the planned architecture for Phase 04 and Phase 05.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter planned application families">
+          <button type="button" class="filter-btn is-active" data-filter="all">All Families (5)</button>
+          <button type="button" class="filter-btn" data-filter="explore">Explore</button>
+          <button type="button" class="filter-btn" data-filter="visualize">Visualize</button>
+          <button type="button" class="filter-btn" data-filter="prepare">Prepare</button>
+          <button type="button" class="filter-btn" data-filter="report">Report</button>
+          <button type="button" class="filter-btn" data-filter="analyze">Analyze</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card app-card" data-category="explore">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge badge-amber">Family: Explore</span>
+                <span class="badge">Planned</span>
+              </div>
+              <h3 class="card-title">Dataset Profiler &amp; Inspector</h3>
+              <p class="card-text">
+                Client-side spreadsheet and CSV inspection utility for schema summaries, missing-value audits, data type checks, and quick exploratory profiling.
+              </p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Local Browser Processing</span>
+              <span class="badge">CSV / TSV</span>
+            </div>
+          </article>
+
+          <article class="card app-card" data-category="visualize">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge badge-amber">Family: Visualize</span>
+                <span class="badge">Planned</span>
+              </div>
+              <h3 class="card-title">Chart &amp; Comparison Studio</h3>
+              <p class="card-text">
+                Interactive chart composer with enforced axis labels, units, source footnotes, consistent scales, and clean static image or SVG export.
+              </p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Accessible Scales</span>
+              <span class="badge">SVG / PNG Export</span>
+            </div>
+          </article>
+
+          <article class="card app-card" data-category="prepare">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge badge-amber">Family: Prepare</span>
+                <span class="badge">Planned</span>
+              </div>
+              <h3 class="card-title">Table Cleaner &amp; Schema Normalizer</h3>
+              <p class="card-text">
+                Browser-based data cleaning, deduplication, date standardization, and format conversion with an auditable log of every transformation step.
+              </p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Audit Trail</span>
+              <span class="badge">Zero Server Upload</span>
+            </div>
+          </article>
+
+          <article class="card app-card" data-category="report">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge badge-amber">Family: Report</span>
+                <span class="badge">Planned</span>
+              </div>
+              <h3 class="card-title">KPI Readout &amp; Summary Builder</h3>
+              <p class="card-text">
+                Structured metric tracking and reusable reporting templates with tabular figures, period-over-period comparisons, and explicit context notes.
+              </p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Tabular Figures</span>
+              <span class="badge">Reusable Templates</span>
+            </div>
+          </article>
+
+          <article class="card app-card" data-category="analyze">
+            <div class="card-top">
+              <div class="badge-row">
+                <span class="badge badge-amber">Family: Analyze</span>
+                <span class="badge">Planned</span>
+              </div>
+              <h3 class="card-title">Descriptive Statistics Workbench</h3>
+              <p class="card-text">
+                Clearly explained summary statistics, confidence intervals, and distribution utilities with transparent formulas and guidance on assumptions.
+              </p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">Transparent Formulas</span>
+              <span class="badge">Plain-Language Notes</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsible Analytics & Development Roadmap -->
+    <section id="standards">
+      <div class="container">
+        <span class="section-kicker">Section 04 / Standards &amp; Roadmap</span>
+        <h2 class="section-title">Responsible Analytics and Development Phases</h2>
+        <p class="section-lead">
+          Analytian’s credibility depends on transparent methods, local data handling, and honest representation of analytical uncertainty.
+        </p>
+
+        <div class="grid-3" style="margin-bottom: 44px;">
+          <div class="card">
+            <div class="card-top">
+              <h3 class="card-title">Privacy &amp; Client-Side First</h3>
+              <p class="card-text">Data is processed locally in the browser wherever practical. Public examples use only synthetic, public, or explicitly authorized datasets.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-top">
+              <h3 class="card-title">Reproducibility &amp; Lineage</h3>
+              <p class="card-text">Sources, date ranges, transformations, and calculation definitions are documented while preserving the distinction between raw inputs and derived outputs.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-top">
+              <h3 class="card-title">Limitations &amp; User Control</h3>
+              <p class="card-text">Missing data, uncertainty, and non-causal boundaries are stated openly. Analytical outputs support rather than replace informed human judgment.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin: 0 0 16px; font-size: 1.15rem; font-weight: 700;">Development Roadmap (Order of Execution)</h3>
+        <div class="roadmap-list tabular">
+          <div class="roadmap-row">
+            <div class="roadmap-phase">01 Foundation</div>
+            <div class="roadmap-priority">Establish identity</div>
+            <div class="roadmap-deliverables">Approved logo, working brand messaging, initial README, and brand overview.</div>
+            <div><span class="badge badge-complete">Established</span></div>
+          </div>
+          <div class="roadmap-row">
+            <div class="roadmap-phase">02 Homepage</div>
+            <div class="roadmap-priority">Create the public hub</div>
+            <div class="roadmap-deliverables">Responsive index.html, coherent navigation, project and app sections, light and dark interface.</div>
+            <div><span class="badge badge-amber">In Progress</span></div>
+          </div>
+          <div class="roadmap-row">
+            <div class="roadmap-phase">03 Portfolio</div>
+            <div class="roadmap-priority">Demonstrate expertise</div>
+            <div class="roadmap-deliverables">Curated analytical case studies, methodology notes, and safe sample datasets.</div>
+            <div><span class="badge">Planned</span></div>
+          </div>
+          <div class="roadmap-row">
+            <div class="roadmap-phase">04 First Application</div>
+            <div class="roadmap-priority">Solve a focused problem</div>
+            <div class="roadmap-deliverables">One tested browser-based tool with clear documentation, input validation, and useful output.</div>
+            <div><span class="badge">Planned</span></div>
+          </div>
+          <div class="roadmap-row">
+            <div class="roadmap-phase">05 Suite Expansion</div>
+            <div class="roadmap-priority">Grow deliberately</div>
+            <div class="roadmap-deliverables">Additional utilities, shared UI standards, versioning, and continuous refinements.</div>
+            <div><span class="badge">Planned</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Portfolio Ecosystem -->
+    <section id="about">
+      <div class="container">
+        <span class="section-kicker">Section 05 / About</span>
+        <h2 class="section-title">About Analytian and the Independent Portfolio</h2>
+        <p class="section-lead">
+          Created by Adrian Symon, Reporting Analyst, Analytian brings together hands-on reporting experience and focused browser-based software design to make data clearer and more actionable for real decisions.
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 28px;">
+          <div class="card">
+            <div class="card-top">
+              <h3 class="card-title">Brand Story</h3>
+              <p class="card-text">
+                The name Analytian combines Analytics and Adrian, connecting the brand to its creator through a shared naming signature. Rather than presenting complex technology for its own sake, every project and utility is built around a recognizable analytical or reporting problem.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-top">
+              <h3 class="card-title">Intended Audience</h3>
+              <p class="card-text">
+                Designed for analysts, reporting professionals, students, educators, and anyone seeking practical, understandable tools for working with data. Workflows remain simple on the surface while staying dependable for experienced practitioners.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin: 0 0 14px; font-size: 1.05rem; font-weight: 700;">Independent Portfolio Ecosystem</h3>
+        <div class="grid-3">
+          <a href="https://adriansymon.github.io/adrian/" target="_blank" rel="noopener noreferrer" class="ecosystem-card">
+            <h3>Adrian Symon Portfolio</h3>
+            <p>Parent professional and creative hub connecting all independent initiatives.</p>
+          </a>
+          <div class="ecosystem-card">
+            <h3>Altitudian</h3>
+            <p>Outdoor exploration, mountain trail mapping, and curated hiking journals.</p>
+          </div>
+          <div class="ecosystem-card">
+            <h3>Acadestian &amp; Avenorian Studios</h3>
+            <p>Academic research technology (Acadestian) and interactive entertainment (Avenorian Studios).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Contact -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" style="padding-left: 0; margin-bottom: 10px;">
+            <svg class="brand-symbol" viewBox="0 0 120 104" role="img" aria-hidden="true">
+              <path d="M56.2 8.8 C58.1 5.4 61.9 5.4 63.8 8.8 L74.4 27.9 C76.1 31.0 74.2 34.0 70.6 34.0 L49.4 34.0 C45.8 34.0 43.9 31.0 45.6 27.9 Z" fill="#C88920" />
+              <path d="M40.3 42.6 C41.4 40.5 43.3 39.0 45.7 39.0 L74.3 39.0 C76.7 39.0 78.6 40.5 79.7 42.6 L90.8 57.9 C92.6 61.0 90.7 64.0 87.1 64.0 L32.9 64.0 C29.3 64.0 27.4 61.0 29.2 57.9 Z" fill="#3E424B" />
+              <path d="M23.7 72.6 C24.8 70.5 26.7 69.0 29.1 69.0 L90.9 69.0 C93.3 69.0 95.2 70.5 96.3 72.6 L108.5 89.9 C110.3 93.0 108.4 96.0 104.8 96.0 L15.2 96.0 C11.6 96.0 9.7 93.0 11.5 89.9 Z" fill="#242832" stroke="var(--tier-base-stroke)" stroke-width="1.5" />
+            </svg>
+            <span class="brand-wordmark">Analytian</span>
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary); max-width: 44ch;">
+            Professional analytics, reporting, and business intelligence. Transforming Data. Empowering Decisions.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Project &amp; Documentation</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/adriansymon/analytian" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a href="https://adriansymon.github.io/analytian/">Live Hub (GitHub Pages)</a></li>
+            <li><a href="https://adriansymon.github.io/adrian/" target="_blank" rel="noopener noreferrer">Parent Portfolio</a></li>
+            <li><a href="#standards">Data Responsibility Standards</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Creator &amp; Contact</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:engradriansymon@gmail.com">engradriansymon@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/adriansymonsoco" target="_blank" rel="noopener noreferrer">linkedin.com/in/adriansymonsoco</a></li>
+            <li><a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer">github.com/adriansymon</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom tabular">
+        <div>&copy; 2026 Analytian by Adrian Symon. Brand Foundation v1.0 (14 December 2026).</div>
+        <div>Static client-side architecture. No tracking cookies or external analytics scripts.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Toggle (Light Warm Ivory default / Dark Graphite adaptation)
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeLabel = document.getElementById("theme-label");
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        themeIcon.textContent = isDark ? "☀" : "☾";
+        themeLabel.textContent = isDark ? "Light" : "Dark";
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute("content", isDark ? "#151820" : "#F8F5EF");
+        }
+        try {
+          localStorage.setItem("analytian-theme", theme);
+        } catch (e) {}
+      }
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("analytian-theme");
+      } catch (e) {}
+
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else {
+        applyTheme("light");
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // 2. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
+      const primaryNav = document.getElementById("primary-nav");
+
+      mobileMenuBtn.addEventListener("click", function () {
+        const isOpen = primaryNav.classList.toggle("is-open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      primaryNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          primaryNav.classList.remove("is-open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // 3. Interactive Intelligence Pyramid Tiers
+      const tierData = {
+        "1": {
+          title: "01 Data: Foundation and trust",
+          hex: "#242832",
+          desc: "Collect, validate, organize, and protect reliable inputs. Good decisions begin with verified, well-structured source records."
+        },
+        "2": {
+          title: "02 Information: Analysis and context",
+          hex: "#3E424B",
+          desc: "Transform, summarize, visualize, and compare data using appropriate methods, clear units, and documented assumptions."
+        },
+        "3": {
+          title: "03 Intelligence: Insights and decisions",
+          hex: "#C88920",
+          desc: "Interpret findings, communicate practical implications, and clarify methodological limitations to support informed judgment."
+        }
+      };
+
+      const tierTabs = document.querySelectorAll("[data-tier-tab]");
+      const tierShapes = document.querySelectorAll("[data-tier]");
+      const tierTitle = document.getElementById("tier-title");
+      const tierHex = document.getElementById("tier-hex");
+      const tierDesc = document.getElementById("tier-desc");
+
+      function selectTier(tierId) {
+        const info = tierData[tierId];
+        if (!info) return;
+
+        tierTitle.textContent = info.title;
+        tierHex.textContent = info.hex;
+        tierDesc.textContent = info.desc;
+
+        tierTabs.forEach(function (tab) {
+          const active = tab.getAttribute("data-tier-tab") === tierId;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      tierTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          selectTier(tab.getAttribute("data-tier-tab"));
+        });
+      });
+
+      tierShapes.forEach(function (shape) {
+        shape.addEventListener("click", function () {
+          selectTier(shape.getAttribute("data-tier"));
+        });
+        shape.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectTier(shape.getAttribute("data-tier"));
+          }
+        });
+      });
+
+      // 4. Application Family Filter
+      const filterBtns = document.querySelectorAll("[data-filter]");
+      const appCards = document.querySelectorAll(".app-card");
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const category = btn.getAttribute("data-filter");
+
+          filterBtns.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+
+          appCards.forEach(function (card) {
+            const match = category === "all" || card.getAttribute("data-category") === category;
+            card.classList.toggle("is-hidden", !match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
