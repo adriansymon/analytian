@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Analytian | Transforming Data. Empowering Decisions.</title>
   <meta name="description" content="Analytian is a data analytics and business intelligence portfolio by Adrian Symon, showcasing analytical projects, interactive dashboards, data visualizations, and browser-based tools for reporting, statistical analysis, data transformation, and automation." />
   <meta name="author" content="Adrian Symon" />
-  <meta name="theme-color" content="#F8F5EF" />
+  <meta name="theme-color" content="#090d16" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Analytian | Transforming Data. Empowering Decisions." />
@@ -26,49 +26,115 @@
     :root {
       /* Approved Analytian Palette */
       --amber: #C88920;
-      --amber-hover: #B37818;
-      --amber-soft: rgba(200, 137, 32, 0.12);
-      --amber-border: rgba(200, 137, 32, 0.34);
+      --amber-hover: #D8992B;
+      --amber-soft: rgba(200, 137, 32, 0.16);
+      --amber-border: rgba(200, 137, 32, 0.42);
       --slate-graphite: #3E424B;
       --deep-graphite: #242832;
       --warm-ivory: #F8F5EF;
 
-      /* Light Theme Tokens (Default) */
+      /* Dark Mode Liquid Glass Tokens (Default) */
+      --bg-page: #090d16;
+      --header-bg: rgba(9, 13, 22, 0.56);
+      --mobile-nav-bg: rgba(13, 18, 30, 0.88);
+      --footer-bg: rgba(5, 8, 15, 0.52);
+
+      /* Liquid Glass Surface & Specular System */
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%);
+      --glass-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+      --glass-recessed: rgba(0, 0, 0, 0.25);
+      --glass-recessed-hover: rgba(0, 0, 0, 0.18);
+      --glass-pill: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-hover: rgba(255, 255, 255, 0.30);
+      --glass-inner-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 1px 0 1px rgba(255, 255, 255, 0.12), 0 8px 32px rgba(0, 0, 0, 0.35);
+      --glass-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.48), inset 1px 0 1px rgba(255, 255, 255, 0.18), 0 14px 40px rgba(0, 0, 0, 0.45);
+      --recessed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+
+      /* Droplet Buttons */
+      --droplet-primary-bg: linear-gradient(135deg, rgba(224, 160, 48, 0.94) 0%, rgba(200, 137, 32, 0.82) 100%);
+      --droplet-primary-hover: linear-gradient(135deg, rgba(235, 172, 60, 0.98) 0%, rgba(212, 147, 38, 0.90) 100%);
+      --droplet-primary-text: #090d16;
+      --droplet-primary-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.58), 0 6px 22px rgba(200, 137, 32, 0.30);
+      --droplet-primary-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.72), 0 10px 28px rgba(200, 137, 32, 0.42);
+
+      --droplet-secondary-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 100%);
+      --droplet-secondary-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.08) 100%);
+      --droplet-secondary-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), 0 6px 20px rgba(0, 0, 0, 0.30);
+      --droplet-secondary-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.52), 0 10px 26px rgba(0, 0, 0, 0.40);
+
+      /* High-Contrast Crisp Text */
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.72);
+      --text-muted: rgba(255, 255, 255, 0.56);
+      --border-hairline: rgba(255, 255, 255, 0.12);
+      --tier-base-stroke: rgba(255, 255, 255, 0.28);
+
+      /* Ambient Orbs */
+      --orb-1: radial-gradient(circle, rgba(200, 137, 32, 0.32) 0%, rgba(99, 102, 241, 0.22) 48%, transparent 74%);
+      --orb-2: radial-gradient(circle, rgba(6, 182, 212, 0.30) 0%, rgba(67, 56, 202, 0.26) 50%, transparent 74%);
+      --orb-3: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, rgba(14, 165, 233, 0.20) 50%, transparent 74%);
+
+      /* Badges */
+      --badge-amber-text: #FDE68A;
+      --badge-complete-bg: rgba(16, 185, 129, 0.16);
+      --badge-complete-border: rgba(52, 211, 153, 0.38);
+      --badge-complete-text: #A7F3D0;
+
+      /* Layout & Typography (Strictly Preserved) */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --container-max: 1120px;
+      --radius-card: 24px;
+      --radius-container: 20px;
+      --radius-nested: 16px;
+      --radius-pill: 9999px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
       --bg-page: #F8F5EF;
-      --bg-surface: rgba(255, 255, 255, 0.78);
-      --bg-surface-solid: #FFFFFF;
-      --bg-subtle: rgba(36, 40, 50, 0.04);
+      --header-bg: rgba(248, 245, 239, 0.62);
+      --mobile-nav-bg: rgba(248, 245, 239, 0.90);
+      --footer-bg: rgba(255, 255, 255, 0.42);
+
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.38) 100%);
+      --glass-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.52) 100%);
+      --glass-recessed: rgba(36, 40, 50, 0.045);
+      --glass-recessed-hover: rgba(36, 40, 50, 0.025);
+      --glass-pill: rgba(255, 255, 255, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-hover: rgba(200, 137, 32, 0.42);
+      --glass-inner-border: rgba(36, 40, 50, 0.10);
+      --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 1px 0 1px rgba(255, 255, 255, 0.65), 0 8px 32px rgba(36, 40, 50, 0.07);
+      --glass-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 1), inset 1px 0 1px rgba(255, 255, 255, 0.8), 0 14px 36px rgba(36, 40, 50, 0.11);
+      --recessed-shadow: inset 0 1px 2px rgba(36, 40, 50, 0.07), inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+
+      --droplet-primary-bg: linear-gradient(135deg, rgba(48, 54, 68, 0.94) 0%, rgba(36, 40, 50, 0.96) 100%);
+      --droplet-primary-hover: linear-gradient(135deg, rgba(62, 66, 75, 0.96) 0%, rgba(44, 49, 61, 0.98) 100%);
+      --droplet-primary-text: #F8F5EF;
+      --droplet-primary-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32), 0 6px 20px rgba(36, 40, 50, 0.18);
+      --droplet-primary-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 10px 26px rgba(36, 40, 50, 0.24);
+
+      --droplet-secondary-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.44) 100%);
+      --droplet-secondary-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.62) 100%);
+      --droplet-secondary-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 4px 16px rgba(36, 40, 50, 0.06);
+      --droplet-secondary-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 1), 0 8px 22px rgba(36, 40, 50, 0.10);
+
       --text-primary: #242832;
       --text-secondary: #3E424B;
       --text-muted: #5C6270;
-      --border-hairline: rgba(36, 40, 50, 0.11);
-      --border-strong: rgba(36, 40, 50, 0.22);
-      --shadow-sm: 0 2px 10px rgba(36, 40, 50, 0.04);
-      --shadow-md: 0 12px 32px rgba(36, 40, 50, 0.07);
+      --border-hairline: rgba(36, 40, 50, 0.10);
       --tier-base-stroke: transparent;
 
-      /* Layout & Typography */
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --container-max: 1120px;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --transition: 180ms ease;
-    }
+      --orb-1: radial-gradient(circle, rgba(200, 137, 32, 0.24) 0%, rgba(165, 180, 252, 0.24) 50%, transparent 74%);
+      --orb-2: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(129, 140, 248, 0.20) 50%, transparent 74%);
+      --orb-3: radial-gradient(circle, rgba(200, 137, 32, 0.18) 0%, rgba(196, 181, 253, 0.22) 50%, transparent 74%);
 
-    [data-theme="dark"] {
-      --bg-page: #151820;
-      --bg-surface: rgba(36, 40, 50, 0.72);
-      --bg-surface-solid: #1E222B;
-      --bg-subtle: rgba(248, 245, 239, 0.05);
-      --text-primary: #F8F5EF;
-      --text-secondary: #D4D7DF;
-      --text-muted: #9AA0AE;
-      --border-hairline: rgba(248, 245, 239, 0.11);
-      --border-strong: rgba(248, 245, 239, 0.24);
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
-      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.34);
-      --tier-base-stroke: rgba(248, 245, 239, 0.26);
+      --badge-amber-text: #242832;
+      --badge-complete-bg: rgba(46, 125, 91, 0.14);
+      --badge-complete-border: rgba(46, 125, 91, 0.34);
+      --badge-complete-text: #1B4D38;
     }
 
     *, *::before, *::after {
@@ -96,9 +162,72 @@
 
     body {
       margin: 0;
+      position: relative;
+      overflow-x: hidden;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      transition: background-color var(--transition), color var(--transition);
+      transition: background-color 0.35s var(--spring), color 0.35s var(--spring);
+    }
+
+    /* 1. Dynamic Ambient Background Orbs */
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      -webkit-filter: blur(95px);
+      pointer-events: none;
+      z-index: -1;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 580px;
+      height: 580px;
+      top: -120px;
+      left: -100px;
+      background: var(--orb-1);
+      animation: floatOrb1 24s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 640px;
+      height: 640px;
+      top: 18%;
+      right: -140px;
+      background: var(--orb-2);
+      animation: floatOrb2 28s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 600px;
+      height: 600px;
+      bottom: -140px;
+      left: 16%;
+      background: var(--orb-3);
+      animation: floatOrb3 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(70px, 50px, 0) scale(1.08); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-80px, 65px, 0) scale(1.06); }
+    }
+
+    @keyframes floatOrb3 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(60px, -70px, 0) scale(1.09); }
     }
 
     .tabular {
@@ -113,7 +242,7 @@
     :focus-visible {
       outline: 2px solid var(--amber);
       outline-offset: 3px;
-      border-radius: 4px;
+      border-radius: var(--radius-pill);
     }
 
     .skip-link {
@@ -121,10 +250,12 @@
       left: -9999px;
       top: 12px;
       z-index: 1000;
-      background: var(--deep-graphite);
-      color: var(--warm-ivory);
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
+      background: var(--droplet-primary-bg);
+      color: var(--droplet-primary-text);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
       font-weight: 600;
       font-size: 0.875rem;
     }
@@ -140,15 +271,16 @@
       padding: 0 24px;
     }
 
-    /* Header & Navigation */
+    /* 2. Liquid Glass Header & Navigation */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: color-mix(in srgb, var(--bg-page) 86%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-hairline);
+      background: var(--header-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 8px 32px rgba(0, 0, 0, 0.22);
     }
 
     .header-inner {
@@ -163,8 +295,13 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 4px 6px;
-      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.35s var(--spring);
+    }
+
+    .brand-lockup:hover {
+      transform: translateY(-1px);
     }
 
     .brand-symbol {
@@ -172,6 +309,7 @@
       height: 30px;
       flex-shrink: 0;
       display: block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
     }
 
     .brand-wordmark {
@@ -194,11 +332,11 @@
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-secondary);
-      transition: color var(--transition);
+      transition: color 0.28s var(--spring);
     }
 
     .nav-links a:hover {
-      color: var(--amber);
+      color: var(--text-primary);
     }
 
     .header-actions {
@@ -207,27 +345,33 @@
       gap: 10px;
     }
 
+    /* 3. Liquid Droplet Action Buttons */
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       height: 38px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--droplet-secondary-bg);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow: var(--droplet-secondary-shadow);
       color: var(--text-primary);
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color var(--transition), background-color var(--transition);
+      transition: transform 0.36s var(--spring), background 0.3s var(--spring), border-color 0.3s var(--spring), box-shadow 0.36s var(--spring);
     }
 
     .icon-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-surface-solid);
+      transform: translateY(-2px);
+      background: var(--droplet-secondary-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--droplet-secondary-shadow-hover);
     }
 
     .mobile-menu-btn {
@@ -246,63 +390,66 @@
         top: 70px;
         left: 0;
         right: 0;
-        background: var(--bg-surface-solid);
-        border-bottom: 1px solid var(--border-hairline);
+        background: var(--mobile-nav-bg);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border-bottom: 1px solid var(--glass-border);
         padding: 18px 24px 24px;
         gap: 14px;
-        box-shadow: var(--shadow-md);
+        box-shadow: var(--glass-shadow);
       }
       .mobile-menu-btn {
         display: inline-flex;
       }
     }
 
-    /* Buttons */
+    /* Fluid Pill Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
-      border-radius: var(--radius-sm);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
       font-family: inherit;
       font-size: 0.925rem;
       font-weight: 600;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      transition: transform 0.38s var(--spring), background 0.32s var(--spring), border-color 0.32s var(--spring), box-shadow 0.38s var(--spring);
     }
 
     .btn-primary {
-      background-color: var(--deep-graphite);
-      color: var(--warm-ivory);
-    }
-
-    [data-theme="dark"] .btn-primary {
-      background-color: var(--amber);
-      color: #151820;
+      background: var(--droplet-primary-bg);
+      color: var(--droplet-primary-text);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: var(--droplet-primary-shadow);
     }
 
     .btn-primary:hover {
-      background-color: var(--slate-graphite);
-    }
-
-    [data-theme="dark"] .btn-primary:hover {
-      background-color: var(--amber-hover);
+      transform: translateY(-2px);
+      background: var(--droplet-primary-hover);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: var(--droplet-primary-shadow-hover);
     }
 
     .btn-secondary {
-      background-color: var(--bg-surface);
-      border-color: var(--border-strong);
+      background: var(--droplet-secondary-bg);
+      border-color: var(--glass-border);
+      box-shadow: var(--droplet-secondary-shadow);
       color: var(--text-primary);
     }
 
     .btn-secondary:hover {
-      background-color: var(--bg-surface-solid);
-      border-color: var(--amber);
+      transform: translateY(-2px);
+      background: var(--droplet-secondary-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--droplet-secondary-shadow-hover);
     }
 
-    /* Section Spacing & Headers */
+    /* Section Spacing & Headers (Typography Strictly Preserved) */
     section {
       padding: 76px 0;
       border-bottom: 1px solid var(--border-hairline);
@@ -330,6 +477,7 @@
       letter-spacing: -0.025em;
       line-height: 1.22;
       margin: 0 0 14px;
+      color: var(--text-primary);
     }
 
     .section-lead {
@@ -358,34 +506,13 @@
       }
     }
 
-    .descriptor-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      color: var(--text-primary);
-      font-size: 0.825rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 20px;
-    }
-
-    .descriptor-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-    }
-
     .hero-title {
       font-size: clamp(2.15rem, 4.2vw, 3.1rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.14;
       margin: 0 0 20px;
+      color: var(--text-primary);
     }
 
     .hero-subtitle {
@@ -399,33 +526,25 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
     }
 
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-hairline);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .hero-meta strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Interactive Pyramid Card */
+    /* Liquid Glass Interactive Pyramid Card */
     .pyramid-card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
       padding: 28px;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.38s var(--spring), background 0.32s var(--spring), border-color 0.32s var(--spring), box-shadow 0.38s var(--spring);
+    }
+
+    .pyramid-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
     }
 
     .pyramid-visual-wrap {
@@ -440,15 +559,32 @@
       max-width: 240px;
       height: auto;
       overflow: visible;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.32));
     }
 
     .pyramid-tier-btn {
       cursor: pointer;
-      transition: transform var(--transition), opacity var(--transition);
+      outline: none;
+      transition: transform 0.35s var(--spring), opacity 0.28s var(--spring), filter 0.28s var(--spring);
     }
 
     .pyramid-tier-btn:hover {
-      opacity: 0.92;
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .pyramid-tier-btn:focus {
+      outline: none;
+    }
+
+    .pyramid-tier-btn:focus-visible {
+      outline: none;
+      filter: drop-shadow(0 0 6px rgba(200, 137, 32, 0.85));
+    }
+
+    .pyramid-tier-btn:focus-visible path {
+      stroke: var(--amber);
+      stroke-width: 2.2;
     }
 
     .tier-selector-row {
@@ -464,21 +600,28 @@
       align-items: flex-start;
       gap: 2px;
       padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
+      border-radius: var(--radius-nested);
+      border: 1px solid var(--glass-inner-border);
+      background: var(--glass-recessed);
+      box-shadow: var(--recessed-shadow);
       color: var(--text-secondary);
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      transition: border-color var(--transition), background-color var(--transition);
+      transition: transform 0.35s var(--spring), background 0.28s var(--spring), border-color 0.28s var(--spring), box-shadow 0.35s var(--spring);
+    }
+
+    .tier-tab:hover {
+      transform: translateY(-1px);
+      border-color: var(--glass-border-hover);
+      color: var(--text-primary);
     }
 
     .tier-tab.is-active {
-      background: var(--bg-surface-solid);
+      background: var(--glass-bg-hover);
       border-color: var(--amber);
       color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 16px rgba(200, 137, 32, 0.20);
     }
 
     .tier-tab-num {
@@ -492,12 +635,16 @@
       font-weight: 600;
     }
 
+    /* Recessed Dark-Glass Readout Container */
     .tier-readout {
       margin-top: 14px;
       padding: 16px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-solid);
-      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-nested);
+      background: var(--glass-recessed);
+      border: 1px solid var(--glass-inner-border);
+      box-shadow: var(--recessed-shadow);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
     }
 
     .tier-readout-header {
@@ -512,15 +659,18 @@
       font-size: 0.98rem;
       font-weight: 700;
       margin: 0;
+      color: var(--text-primary);
     }
 
     .tier-swatch {
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-pill);
+      border: 1px solid var(--glass-inner-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: var(--text-secondary);
     }
 
     .tier-readout-desc {
@@ -555,15 +705,25 @@
     }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
       padding: 24px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--glass-shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      transition: transform 0.38s var(--spring), background 0.32s var(--spring), border-color 0.32s var(--spring), box-shadow 0.38s var(--spring);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
     }
 
     .card-top {
@@ -577,6 +737,7 @@
       font-weight: 700;
       letter-spacing: -0.015em;
       margin: 0;
+      color: var(--text-primary);
     }
 
     .card-text {
@@ -585,7 +746,11 @@
       margin: 0;
     }
 
-    /* Badges */
+    .card-text strong {
+      color: var(--text-primary);
+    }
+
+    /* Nested Frosted-Glass Repository Badges & Tags */
     .badge-row {
       display: flex;
       flex-wrap: wrap;
@@ -597,28 +762,31 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
       font-size: 0.75rem;
       font-weight: 600;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
+      border: 1px solid var(--glass-inner-border);
+      background: var(--glass-pill);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
       color: var(--text-secondary);
     }
 
     .badge-amber {
       background: var(--amber-soft);
       border-color: var(--amber-border);
-      color: var(--text-primary);
+      color: var(--badge-amber-text);
     }
 
     .badge-complete {
-      background: rgba(46, 125, 91, 0.12);
-      border-color: rgba(46, 125, 91, 0.32);
-      color: var(--text-primary);
+      background: var(--badge-complete-bg);
+      border-color: var(--badge-complete-border);
+      color: var(--badge-complete-text);
     }
 
-    /* Focus Areas Strip */
+    /* Nested Recessed Dark-Glass Focus Strip */
     .focus-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -628,15 +796,26 @@
 
     .focus-item {
       padding: 16px 18px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-solid);
-      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-nested);
+      background: var(--glass-recessed);
+      border: 1px solid var(--glass-inner-border);
+      box-shadow: var(--recessed-shadow);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      transition: transform 0.36s var(--spring), background 0.3s var(--spring), border-color 0.3s var(--spring);
+    }
+
+    .focus-item:hover {
+      transform: translateY(-2px);
+      background: var(--glass-recessed-hover);
+      border-color: var(--glass-border-hover);
     }
 
     .focus-item h3 {
       font-size: 0.95rem;
       font-weight: 700;
       margin: 0 0 4px;
+      color: var(--text-primary);
     }
 
     .focus-item p {
@@ -645,17 +824,29 @@
       margin: 0;
     }
 
-    /* Status Callout */
+    /* Liquid Glass Status Callout (Seamless Rounded Geometry + Inset Accent Pill) */
     .status-banner {
+      position: relative;
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 18px 20px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface-solid);
-      border: 1px solid var(--border-hairline);
-      border-left: 4px solid var(--amber);
+      align-items: stretch;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: var(--radius-container);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
       margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .status-banner::before {
+      content: "";
+      flex: 0 0 4px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, var(--amber-hover) 0%, var(--amber) 100%);
+      box-shadow: 0 0 12px rgba(200, 137, 32, 0.38);
     }
 
     .status-banner p {
@@ -668,7 +859,7 @@
       color: var(--text-primary);
     }
 
-    /* Case Study 6-Step Framework */
+    /* Case Study 6-Step Framework (Recessed Dark-Glass Containers) */
     .framework-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -690,9 +881,19 @@
 
     .step-box {
       padding: 18px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-solid);
-      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-nested);
+      background: var(--glass-recessed);
+      border: 1px solid var(--glass-inner-border);
+      box-shadow: var(--recessed-shadow);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      transition: transform 0.36s var(--spring), background 0.3s var(--spring), border-color 0.3s var(--spring);
+    }
+
+    .step-box:hover {
+      transform: translateY(-2px);
+      background: var(--glass-recessed-hover);
+      border-color: var(--glass-border-hover);
     }
 
     .step-num {
@@ -707,6 +908,7 @@
       font-size: 0.96rem;
       font-weight: 700;
       margin: 0 0 6px;
+      color: var(--text-primary);
     }
 
     .step-box p {
@@ -724,33 +926,34 @@
     }
 
     .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--droplet-secondary-bg);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      box-shadow: var(--droplet-secondary-shadow);
       color: var(--text-secondary);
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: transform 0.36s var(--spring), background 0.3s var(--spring), border-color 0.3s var(--spring), box-shadow 0.36s var(--spring), color 0.3s var(--spring);
     }
 
     .filter-btn:hover {
-      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      background: var(--droplet-secondary-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--droplet-secondary-shadow-hover);
       color: var(--text-primary);
     }
 
     .filter-btn.is-active {
-      background: var(--deep-graphite);
-      border-color: var(--deep-graphite);
-      color: var(--warm-ivory);
-    }
-
-    [data-theme="dark"] .filter-btn.is-active {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #151820;
+      background: var(--droplet-primary-bg);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: var(--droplet-primary-shadow);
+      color: var(--droplet-primary-text);
       font-weight: 600;
     }
 
@@ -758,7 +961,7 @@
       display: none;
     }
 
-    /* Roadmap Timeline */
+    /* Liquid Glass Product & Portfolio Roadmap */
     .roadmap-list {
       display: flex;
       flex-direction: column;
@@ -767,13 +970,24 @@
 
     .roadmap-row {
       display: grid;
-      grid-template-columns: 160px 180px 1fr auto;
+      grid-template-columns: 185px 190px 1fr auto;
       align-items: center;
       gap: 16px;
-      padding: 16px 20px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      padding: 16px 22px;
+      border-radius: var(--radius-container);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.38s var(--spring), background 0.32s var(--spring), border-color 0.32s var(--spring), box-shadow 0.38s var(--spring);
+    }
+
+    .roadmap-row:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
     }
 
     @media (max-width: 820px) {
@@ -786,6 +1000,7 @@
     .roadmap-phase {
       font-weight: 700;
       font-size: 0.92rem;
+      color: var(--text-primary);
     }
 
     .roadmap-priority {
@@ -801,16 +1016,28 @@
 
     /* Ecosystem & Footer */
     .ecosystem-card {
-      padding: 20px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface-solid);
-      border: 1px solid var(--border-hairline);
+      padding: 22px;
+      border-radius: var(--radius-card);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.38s var(--spring), background 0.32s var(--spring), border-color 0.32s var(--spring), box-shadow 0.38s var(--spring);
+    }
+
+    .ecosystem-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
     }
 
     .ecosystem-card h3 {
       font-size: 1rem;
       font-weight: 700;
       margin: 0 0 6px;
+      color: var(--text-primary);
     }
 
     .ecosystem-card p {
@@ -821,8 +1048,10 @@
 
     .site-footer {
       padding: 56px 0 44px;
-      border-top: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
+      border-top: 1px solid var(--glass-border);
+      background: var(--footer-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
     }
 
     .footer-grid {
@@ -860,7 +1089,7 @@
 
     .footer-links a {
       color: var(--text-secondary);
-      transition: color var(--transition);
+      transition: color 0.28s var(--spring);
     }
 
     .footer-links a:hover {
@@ -880,6 +1109,13 @@
   </style>
 </head>
 <body>
+  <!-- Dynamic Ambient Orbs for Liquid Glass Refraction -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Header -->
@@ -908,7 +1144,7 @@
       <div class="header-actions">
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme">
           <span id="theme-icon" aria-hidden="true">☀</span>
-          <span id="theme-label">Dark</span>
+          <span id="theme-label">Light</span>
         </button>
         <a href="https://github.com/adriansymon/analytian" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Analytian on GitHub">
           <span>GitHub</span>
@@ -925,10 +1161,6 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div>
-          <div class="descriptor-pill">
-            <span class="descriptor-dot" aria-hidden="true"></span>
-            <span>Data. Information. Intelligence.</span>
-          </div>
           <h1 class="hero-title">Transforming Data. Empowering Decisions.</h1>
           <p class="hero-subtitle">
             Analytian is an independent analytics portfolio and developing browser-based tool suite by Adrian Symon, Reporting Analyst. Built around thoughtful analytical methods, accessible design, and transparent interpretation.
@@ -937,11 +1169,6 @@
             <a href="#applications" class="btn btn-primary">Explore Planned Suite</a>
             <a href="#portfolio" class="btn btn-secondary">Case-Study Standard</a>
             <a href="https://github.com/adriansymon/analytian" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Repository</a>
-          </div>
-          <div class="hero-meta tabular">
-            <div><strong>Stage:</strong> Foundation &amp; Homepage (v1.0)</div>
-            <div><strong>Architecture:</strong> Client-Side &amp; Reproducible</div>
-            <div><strong>Creator:</strong> Adrian Symon</div>
           </div>
         </div>
 
@@ -1288,11 +1515,11 @@
       </div>
     </section>
 
-    <!-- Responsible Analytics & Development Roadmap -->
+    <!-- Responsible Analytics & Product Roadmap -->
     <section id="standards">
       <div class="container">
         <span class="section-kicker">Section 04 / Standards &amp; Roadmap</span>
-        <h2 class="section-title">Responsible Analytics and Development Phases</h2>
+        <h2 class="section-title">Responsible Analytics and Product Roadmap</h2>
         <p class="section-lead">
           Analytian’s credibility depends on transparent methods, local data handling, and honest representation of analytical uncertainty.
         </p>
@@ -1318,37 +1545,37 @@
           </div>
         </div>
 
-        <h3 style="margin: 0 0 16px; font-size: 1.15rem; font-weight: 700;">Development Roadmap (Order of Execution)</h3>
+        <h3 style="margin: 0 0 16px; font-size: 1.15rem; font-weight: 700;">Product &amp; Portfolio Roadmap</h3>
         <div class="roadmap-list tabular">
           <div class="roadmap-row">
-            <div class="roadmap-phase">01 Foundation</div>
-            <div class="roadmap-priority">Establish identity</div>
-            <div class="roadmap-deliverables">Approved logo, working brand messaging, initial README, and brand overview.</div>
-            <div><span class="badge badge-complete">Established</span></div>
+            <div class="roadmap-phase">01 Brand &amp; Identity</div>
+            <div class="roadmap-priority">Design System</div>
+            <div class="roadmap-deliverables">Visual identity, typography scale, core analytical principles, and repository architecture.</div>
+            <div><span class="badge badge-complete">Live</span></div>
           </div>
           <div class="roadmap-row">
-            <div class="roadmap-phase">02 Homepage</div>
-            <div class="roadmap-priority">Create the public hub</div>
-            <div class="roadmap-deliverables">Responsive index.html, coherent navigation, project and app sections, light and dark interface.</div>
-            <div><span class="badge badge-amber">In Progress</span></div>
+            <div class="roadmap-phase">02 Public Hub</div>
+            <div class="roadmap-priority">Web Experience</div>
+            <div class="roadmap-deliverables">Responsive glassmorphic hub with light/dark themes, interactive Intelligence Pyramid, and suite directory.</div>
+            <div><span class="badge badge-complete">Live</span></div>
           </div>
           <div class="roadmap-row">
-            <div class="roadmap-phase">03 Portfolio</div>
-            <div class="roadmap-priority">Demonstrate expertise</div>
-            <div class="roadmap-deliverables">Curated analytical case studies, methodology notes, and safe sample datasets.</div>
-            <div><span class="badge">Planned</span></div>
+            <div class="roadmap-phase">03 Case Studies</div>
+            <div class="roadmap-priority">Applied Research</div>
+            <div class="roadmap-deliverables">End-to-end analytical studies built on reproducible pipelines and verified open or synthetic datasets.</div>
+            <div><span class="badge badge-amber">In Development</span></div>
           </div>
           <div class="roadmap-row">
-            <div class="roadmap-phase">04 First Application</div>
-            <div class="roadmap-priority">Solve a focused problem</div>
-            <div class="roadmap-deliverables">One tested browser-based tool with clear documentation, input validation, and useful output.</div>
-            <div><span class="badge">Planned</span></div>
+            <div class="roadmap-phase">04 Core Utilities</div>
+            <div class="roadmap-priority">Client-Side Tools</div>
+            <div class="roadmap-deliverables">Browser-based dataset profiling and validation tools operating locally with zero server uploads.</div>
+            <div><span class="badge">Next Up</span></div>
           </div>
           <div class="roadmap-row">
-            <div class="roadmap-phase">05 Suite Expansion</div>
-            <div class="roadmap-priority">Grow deliberately</div>
-            <div class="roadmap-deliverables">Additional utilities, shared UI standards, versioning, and continuous refinements.</div>
-            <div><span class="badge">Planned</span></div>
+            <div class="roadmap-phase">05 Full Suite</div>
+            <div class="roadmap-priority">Platform Expansion</div>
+            <div class="roadmap-deliverables">Visualization studio, KPI readout templates, and statistical workbenches across all five families.</div>
+            <div><span class="badge">Upcoming</span></div>
           </div>
         </div>
       </div>
@@ -1440,7 +1667,7 @@
       </div>
 
       <div class="footer-bottom tabular">
-        <div>&copy; 2026 Analytian by Adrian Symon. Brand Foundation v1.0 (14 December 2026).</div>
+        <div>&copy; 2026 Analytian.</div>
         <div>Static client-side architecture. No tracking cookies or external analytics scripts.</div>
       </div>
     </div>
@@ -1448,7 +1675,7 @@
 
   <script>
     (function () {
-      // 1. Theme Toggle (Light Warm Ivory default / Dark Graphite adaptation)
+      // 1. Theme Toggle (Deep Obsidian Liquid Glass default / Warm Ivory Liquid Glass adaptation)
       const root = document.documentElement;
       const themeToggle = document.getElementById("theme-toggle");
       const themeIcon = document.getElementById("theme-icon");
@@ -1461,7 +1688,7 @@
         themeIcon.textContent = isDark ? "☀" : "☾";
         themeLabel.textContent = isDark ? "Light" : "Dark";
         if (metaThemeColor) {
-          metaThemeColor.setAttribute("content", isDark ? "#151820" : "#F8F5EF");
+          metaThemeColor.setAttribute("content", isDark ? "#090d16" : "#F8F5EF");
         }
         try {
           localStorage.setItem("analytian-theme", theme);
@@ -1476,7 +1703,7 @@
       if (savedTheme === "dark" || savedTheme === "light") {
         applyTheme(savedTheme);
       } else {
-        applyTheme("light");
+        applyTheme("dark");
       }
 
       themeToggle.addEventListener("click", function () {
